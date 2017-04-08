@@ -11,8 +11,23 @@
 There 6 converters implmemented in Python to achieve the conversion between XML, JSON and relational database.
 ### XML to JSON
 XML to JSON is achived by the following steps:
+1. Use expat (library) to parse XML string to tree form.
+2. Extract information from each element using recursive function.
+3. Construct python dictionary to store those information.
+4. Use json (library) to dump the dictionary to json.  
+
+**Acknowledgement**: Step 1 to 3 are achieved using open-source code on github: https://github.com/martinblech/xmltodict
 
 ### JSON to XML
+1. Use json (library) to deserialize json string as a python object.
+2. Distinguish objects and arrays before converting each element.
+3. Recursively convert each element to XML format.
+4. Add outmost root element to guarantee XML well-formatted.
+
+**Acknowledgement**: Step 2 to 4 are achieved using open-source code on github: https://github.com/quandyfactory/dicttoxml
+
+**Flowchat of JSON to XML**
+![](https://drive.google.com/uc?id=0BzPKKx_ZMqO4QndoeW5MVmxUenc)
 
 ### XML to Relational
 ### Relational to XML
