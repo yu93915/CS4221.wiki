@@ -6,11 +6,13 @@
 
 # Structure
 ### Web Framework
-We established our project and named it DBProject. To start the server, please open bitnami django terminal, change the directory to DBProject and enter this command: python manage.py runserver.
+We establish our project and name it DBProject. To start the server, please open bitnami django terminal, change the directory to DBProject and enter this command: python manage.py runserver.
 to specify ip or port, you could enter: python manage.py runserver ip:port.(e.g. python manage.py runserver 0.0.0.0:8000.)
-In our project, we add an application and named it converter. The web application 
+In our project, we add an application and name it converter. The web pages are in the templates folder. The converter functions are in the converter folder, including all functions converting between XML, JSON and Relational Database.
 
 ### Web Functionality
+The web application mainly realize the conversion between XML, JSON and Relational Database. You could read the manual by clicking manual button in the left bottom. It also allows to upload file from disk and download the output files, including converted XML or JSON files or SQL scripts. Besides, your could have a simple view on the tables(i.e Elements, Attributes, Hierarchy and Contents) in the database. For the speed demand in presentation, we restrict the rows number showed to 1000, you can change it in the page.py file in DBProject file. 
+For the maximum data upload memory size, the default amount is 2.5mb in django, you can refer to the official document: https://docs.djangoproject.com/en/1.10/ref/settings/. You can set it to None by adding in the settings.py file. For better file upload and download experience, you can adjust the javascript function in home.html file.
 
 ### Database Connection & Interaction
 To achieve the conversion for relational database, our Web system needs to establish connection to the database and interact with it using SQL DDL. In our web system, PostgreSQL is used to store the relational database and a localhost of PostgreSQL is used for convenience purpose. With the help of python module psycopg2, we can specify the database and host to establish connection, and commit the necessary SQL DDL to the database and execute it so that we can store or retrieve data from database.
