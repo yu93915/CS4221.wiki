@@ -6,7 +6,8 @@
 # Structure
 ### Web Framework
 ### Web Functionality
-### Database Connection
+### Database Connection & Interaction
+To achieve the conversion for relational database, our Web system needs to establish connection to the database and interact with it using SQL DDL. In our web system, PostgreSQL is used to store the relational database and a localhost of PostgreSQL is used for convenience purpose. With the help of python module psycopg2, we can specify the database and host to establish connection, and commit the necessary SQL DDL to the database and execute it so that we can store or retrieve data from database.
 # Converters
 There 6 converters implmemented in Python to achieve the conversion between XML, JSON and relational database.
 ### XML to JSON
@@ -35,3 +36,5 @@ XML to JSON is achived by the following steps:
 ### Relational to JSON
 
 
+
+***
