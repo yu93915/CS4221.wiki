@@ -1,13 +1,20 @@
 # Software Required
 1. Bitnami Django 1.10.6-0
 2. Python 3.6.0
-3. pgAdmin III v1.22.2 (Optional, you may use other softwares to access PostgreSQL)
+3. Postgresql 9.6
+4. pgAdmin IV v1.20 (Optional, you may use other softwares to access PostgreSQL, e.g. DataGrip)
 
 # Structure
 ### Web Framework
+We established our project and named it DBProject. To start the server, please open bitnami django terminal, change the directory to DBProject and enter this command: python manage.py runserver.
+to specify ip or port, you could enter: python manage.py runserver ip:port.(e.g. python manage.py runserver 0.0.0.0:8000.)
+In our project, we add an application and named it converter. The web application 
+
 ### Web Functionality
+
 ### Database Connection & Interaction
 To achieve the conversion for relational database, our Web system needs to establish connection to the database and interact with it using SQL DDL. In our web system, PostgreSQL is used to store the relational database and a localhost of PostgreSQL is used for convenience purpose. With the help of python module psycopg2, we can specify the database and host to establish connection, and commit the necessary SQL DDL to the database and execute it so that we can store or retrieve data from database.
+
 # Converters
 There 6 converters implmemented in Python to achieve the conversion between XML, JSON and relational database.
 ### XML to JSON
