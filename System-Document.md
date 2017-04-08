@@ -15,7 +15,12 @@ The web application mainly realize the conversion between XML, JSON and Relation
 For the maximum data upload memory size, the default amount is 2.5mb in django, you can refer to the official document: https://docs.djangoproject.com/en/1.10/ref/settings/. You can set it to None by adding in the settings.py file. For better file upload and download experience, you can adjust the javascript function in home.html file.
 
 ### Database Connection & Interaction
-To achieve the conversion for relational database, our Web system needs to establish connection to the database and interact with it using SQL DDL. In our web system, PostgreSQL is used to store the relational database and a localhost of PostgreSQL is used for convenience purpose. With the help of python module psycopg2, we can specify the database and host to establish connection, and commit the necessary SQL DDL to the database and execute it so that we can store or retrieve data from database.
+To achieve the conversion for relational database, our Web system needs to establish connection to the database and interact with it using SQL DDL. In our web system, PostgreSQL is used to store the relational database and a localhost of PostgreSQL is used for convenience purpose. With the help of python module psycopg2, we can specify the database and host to establish connection, and commit the necessary SQL DDL to the database and execute it so that we can store or retrieve data from database. You may need to make necessary change for database connection on the following python files to make our system work on your environment.
+1. setting.py
+2. dbxml.py
+3. dbjson.py
+4. xmltables.py
+5. jsontables.py
 
 # Converters
 There 6 converters implmemented in Python to achieve the conversion between XML, JSON and relational database.
