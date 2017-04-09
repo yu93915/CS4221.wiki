@@ -45,6 +45,7 @@ XML to JSON is achived by the following steps:
 ![](https://drive.google.com/uc?id=0BzPKKx_ZMqO4QndoeW5MVmxUenc)
 
 ### XML to Relational
+![](https://drive.google.com/uc?id=0BzPKKx_ZMqO4eWhFeVo4b1NjLTQ)
 ### Relational to XML
 ### JSON to Relational
 ### Relational to JSON
