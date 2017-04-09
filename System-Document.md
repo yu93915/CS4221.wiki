@@ -45,8 +45,20 @@ XML to JSON is achived by the following steps:
 ![](https://drive.google.com/uc?id=0BzPKKx_ZMqO4QndoeW5MVmxUenc)
 
 ### XML to Relational
+In this part, we do not translate to an exact corresponding table of XML, instead we break it down to 4 tables containing 4 different kinds of information stored in XML: tags, contents, attributes, and hierarchy. Our result is something like this:
 ![](https://drive.google.com/uc?id=0BzPKKx_ZMqO4eWhFeVo4b1NjLTQ)
+To translate from XML to Relational, element tree in python is used as an intermediate buffer, the code can be described as following:
+1. Import useful element in python.
+2. Translate different kinds of information in XML to corresponding list. 
+3. Translate from XML to DB.
+4. Obtain SQL DDL and execute them.
+
 ### Relational to XML
+For Relational to XML, similar method is used. Notice that we need to start with the hierarchy table to build the element tree first before we can store any information inside. Another thing is that we define the element tree tag to be the element_id first since it is unique and can be used to find other information from the tables, at last it is replaced into the real tags. 
+1. Import important element to be used.
+2. Define the function to print element tree into a well formed XML format.
+3. Define recursive function to build element tree from hierarchy table.
+4. Retrieve information from corresponding tables and attach to the element tree, then replace the element id in element tree with correct tag. 
 ### JSON to Relational
 ### Relational to JSON
 
