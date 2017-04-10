@@ -60,8 +60,16 @@ For Relational to XML, similar method is used. Notice that we need to start with
 3. Define recursive function to build element tree from hierarchy table.
 4. Retrieve information from corresponding tables and attach to the element tree, then replace the element id in element tree with correct tag. 
 ### JSON to Relational
+The conversion from JSON to relational is realised through the following steps:
+1. Load JSON file as a dictionary
+2. Run recursive function on the dictionary to read out the key-value pair. If the data type of the value is dictionary, run recursive function with the value. If the data type of the value list, iterate through the list and run recursive function for each item. Otherwise, the function will simply return.
+3. Record the elements and corresponding index, hierarchy, and content in 3 tables in SQL
 ### Relational to JSON
-
+To convert relational data to JSON, we created a function update_json_tree with 3 parameters dict, key, and value. The function will  insert value passed in into the value of input key in the input dictionary, and return the updated dictionary. This function is used when constructing the JSON tree structure with the following steps. 
+1. Read out rows in hierarchy table as parent-index and child-id. If parent-id not in output_json_dict, update dict with (parent-id: {}). if child-index in the hierarchy parent-id row, Call update_json_tree with update_json_tree(output_json_dict, parent_id, {child_id:{}}). Else, call with update_json_tree(output_json_dict, parent_id, {child_id:content}).
+2. Sort the order of elements according to its id and store as OrderDict。
+3. If attributes table is not empty, insert the attribute name and value into the value of the attribute_id in the JSON dictionary.
+4. Replace element_id with element name. In the case of duplicate element, group their value as list.
 
 
 ***
